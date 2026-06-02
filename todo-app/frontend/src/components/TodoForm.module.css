@@ -1,0 +1,127 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideIn 0.2s ease;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.input, .textarea, .dateInput {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.input:focus, .textarea:focus, .dateInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.input::placeholder, .textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.dateInput {
+  color-scheme: dark;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.row > .field {
+  flex: 1;
+}
+
+.priorities {
+  display: flex;
+  gap: 6px;
+}
+
+.priorityBtn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+}
+
+.priorityBtn:hover { border-color: var(--border-light); color: var(--text); }
+
+.low.active { background: var(--low-bg); border-color: var(--low); color: var(--low); }
+.medium.active { background: var(--medium-bg); border-color: var(--medium); color: var(--medium); }
+.high.active { background: var(--high-bg); border-color: var(--high); color: var(--high); }
+
+.error {
+  font-size: 13px;
+  color: var(--high);
+  padding: 8px 12px;
+  background: var(--high-bg);
+  border-radius: var(--radius-sm);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cancel {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.cancel:hover { border-color: var(--border-light); color: var(--text); }
+
+.submit {
+  padding: 9px 22px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: #1a1500;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.submit:hover:not(:disabled) { filter: brightness(1.1); }
+.submit:disabled { opacity: 0.5; cursor: not-allowed; }
